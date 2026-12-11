@@ -1,0 +1,136 @@
+# DEMON GROUP - Security-first .gitignore
+# Never commit secrets, credentials, or sensitive data
+
+# Environment files
+.env
+.env.*
+.env.local
+.env.production
+.env.staging
+.env.development
+*.env
+
+# Secrets and credentials
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+*_rsa
+*_dsa
+*.ppk
+secrets.*
+credentials.*
+config/secrets.*
+config/credentials.*
+
+# License server secrets
+licensing/keys/
+licensing/secrets/
+backend/keys/
+backend/secrets/
+
+# Payment credentials
+payment/credentials/
+payment/webhooks.secret
+stripe_secret_key
+paypal_secret_key
+
+# Customer data
+customer-data/
+data/customers/
+*.db
+*.sqlite
+*.sqlite3
+
+# Private certificates
+certs/
+*.cer
+*.der
+
+# SSH keys
+.ssh/
+id_*
+*.pub
+
+# GitHub tokens and API keys
+.github/tokens
+*.token
+*_token
+GITHUB_TOKEN
+
+# License keys (generated)
+licenses/*.lic
+licenses/*.license
+device-activations/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+*.egg
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# Terraform
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+
+# Verification outputs
+verification-reports/
+audit-logs/
+
+# Local configuration (not for version control)
+local-config/
+config/local.*
