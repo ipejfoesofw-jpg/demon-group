@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'cd /home/x/trustguard-ai && claude-code-task-review'",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  }
+}

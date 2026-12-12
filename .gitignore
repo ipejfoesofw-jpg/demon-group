@@ -1,0 +1,111 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment files (secrets)
+.env
+.env.local
+.env.*.local
+*.env
+
+# Keys and certificates
+keys/
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.pem
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Node modules
+node_modules/
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.coverage.*
+
+# Docker
+.docker/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Local development
+label-studio-data/
+
+# Cache
+.ruff_cache/
+.mypy_cache/
+.cache/
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+
+# Backup files
+*.bak
+*.backup
+
+# Secrets (never commit)
+*secret*
+*password*
+*credential*
+*api_key*
+*access_token*
+*private_key*
+
+# Fundraising tools (separate project)
+fundraising-tools/
+
+# Marketing assets
+marketing/
+
+# Email data
+emails/
+emails_package.zip
+
+# Label Studio
+label_studio_config.xml
+label-studio-data/
+
+# Data files
+data/
+
+# Scripts output
+*.output
+
+# Documentation generated
+docs/_build/

@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'cd /home/x/trustguard-ai && python3 -m claude_code_hooks.task_review'",
+            "timeout": 180
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'cd /home/x/trustguard-ai && python3 -m claude_code_hooks.task_review'",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  }
+}

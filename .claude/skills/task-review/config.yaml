@@ -1,0 +1,36 @@
+# Task Review Skill Configuration
+# Place at: .claude/skills/task-review/config.yaml
+
+review:
+  enabled: true
+  auto_fix: true
+  block_on_critical: true
+  block_on_high: false
+  
+dimensions:
+  correctness:
+    weight: 1.0
+    required: true
+  security:
+    weight: 1.5
+    required: true
+  performance:
+    weight: 0.8
+    required: false
+  maintainability:
+    weight: 0.7
+    required: false
+  test_coverage:
+    weight: 1.0
+    required: true
+    minimum: 80
+
+adversarial:
+  verifiers: 2
+  consensus_threshold: 0.5  # Majority required
+  timeout_seconds: 60
+
+integrations:
+  verification_department: true
+  github_pr_review: true
+  slack_notifications: true

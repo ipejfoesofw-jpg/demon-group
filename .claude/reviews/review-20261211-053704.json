@@ -1,0 +1,89 @@
+{
+  "task_id": "unknown",
+  "review_id": "review-20261211-053704",
+  "timestamp": "2026-12-11T05:37:04.180867+00:00",
+  "verdict": "NEEDS_CHANGES",
+  "risk_level": "HIGH",
+  "dimensions": {
+    "correctness": {
+      "score": 100,
+      "findings": []
+    },
+    "security": {
+      "score": 100,
+      "findings": []
+    },
+    "performance": {
+      "score": 100,
+      "findings": []
+    },
+    "maintainability": {
+      "score": 85,
+      "findings": [
+        {
+          "dimension": "maintainability",
+          "severity": "MEDIUM",
+          "title": "Type checking issues",
+          "description": "Static type analysis found issues"
+        }
+      ]
+    },
+    "test_coverage": {
+      "score": 40,
+      "findings": [
+        {
+          "dimension": "test_coverage",
+          "severity": "HIGH",
+          "title": "Test coverage critically low: 54.9%",
+          "description": "Minimum required: 80%"
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "dimension": "maintainability",
+      "severity": "MEDIUM",
+      "title": "Type checking issues",
+      "description": "Static type analysis found issues"
+    },
+    {
+      "dimension": "test_coverage",
+      "severity": "HIGH",
+      "title": "Test coverage critically low: 54.9%",
+      "description": "Minimum required: 80%"
+    }
+  ],
+  "statistics": {
+    "total_findings": 2,
+    "critical": 0,
+    "high": 1,
+    "medium": 1,
+    "low": 0
+  },
+  "static_analysis": {
+    "lint": {
+      "passed": false,
+      "issues": [
+        {
+          "error": "[Errno 2] No such file or directory: 'ruff'"
+        }
+      ]
+    },
+    "type_check": {
+      "passed": false,
+      "error": "[Errno 2] No such file or directory: 'mypy'"
+    },
+    "security": {
+      "passed": false,
+      "error": "[Errno 2] No such file or directory: 'bandit'"
+    },
+    "tests": {
+      "passed": false,
+      "coverage": 54.89480257469498,
+      "output": "============================= test session starts ==============================\nplatform linux -- Python 3.13.5, pytest-8.2.2, pluggy-1.7.0\nrootdir: /home/x/trustguard-ai/backend\nconfigfile: pyproject.toml\ntestpaths: tests\nplugins: cov-5.0.0, anyio-4.16.0, asyncio-0.21.2, Faker-40.69.0\nasyncio: mode=Mode.AUTO\ncollected 266 items / 1 error\n\n==================================== ERRORS ====================================\n___________________ ERROR collecting tests/test_websocket.py ___________________\ntests/test_websocket.py:35: in <module>\n    class TestConnectionManager:\ntests/test_websocket.py:241: in TestConnectionManager\n    async def test_subscribe_agent(self, manager, mock_websocket, test_agent: Agent):\nE   NameError: name 'Agent' is not defined\n=============================== warnings summary ===============================\n../../.local/lib/python3.13/site-packages/pydantic/_internal/_config.py:291: 40 warnings\n  /home/x/.local/lib/python3.13/site-packages/pydantic/_internal/_config.py:291: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.8/migration/\n    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)\n\n../../.local/lib/python3.13/site-packages/pydantic/fields.py:814: 11 warnings\n  /home/x/.local/lib/python3.13/site-packages/pydantic/fields.py:814: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.8/migration/\n    warn(\n\ntests/test_pipeline.py:40\n  /home/x/trustguard-ai/backend/tests/test_pipeline.py:40: PytestUnknownMarkWarning: Unknown pytest.mark.pipeline - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = [pytest.mark.pipeline, pytest.mark.unit]\n\ntests/test_specialists.py:31\n  /home/x/trustguard-ai/backend/tests/test_specialists.py:31: PytestUnknownMarkWarning: Unknown pytest.mark.specialists - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = [pytest.mark.specialists, pytest.mark.unit]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n\n---------- coverage: platform linux, python 3.13.5-final-0 -----------\nCoverage JSON written to file /tmp/coverage.json\n\n=========================== short test summary info ============================\nERROR tests/test_websocket.py - NameError: name 'Agent' is not defined\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n======================== 53 warnings, 1 error in 1.08s =========================\n"
+    }
+  },
+  "recommended_verifier": null,
+  "reviewer_id": "claude-code-task-review"
+}
