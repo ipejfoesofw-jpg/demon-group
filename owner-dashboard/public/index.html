@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEMON GROUP - Owner Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d1117; --bg-elevated: #161b22; --border: #30363d;
+      --fg: #e6edf3; --fg-muted: #8b949e; --accent: #58a6ff;
+      --accent-hover: #79b8ff; --success: #3fb950; --danger: #f85149;
+      --warning: #d29922; --card: #161b22; --input-bg: #0d1117;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; min-height: 100vh; }
+    a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+    button { cursor: pointer; font-family: inherit; border: none; border-radius: 6px; padding: 8px 16px; font-size: 14px; font-weight: 500; transition: all 0.15s; }
+    .btn-primary { background: var(--accent); color: #000; } .btn-primary:hover { background: var(--accent-hover); }
+    .btn-danger { background: var(--danger); color: #fff; } .btn-danger:hover { opacity: 0.9; }
+    .btn-secondary { background: var(--border); color: var(--fg); } .btn-secondary:hover { background: #484f58; }
+    .btn-ghost { background: transparent; color: var(--fg); } .btn-ghost:hover { background: var(--bg-elevated); }
+    input, select, textarea { background: var(--input-bg); border: 1px solid var(--border); color: var(--fg); padding: 8px 12px; border-radius: 6px; font-size: 14px; width: 100%; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(88,166,255,0.3); }
+    label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; color: var(--fg-muted); }
+    .form-group { margin-bottom: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .table-container { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--fg-muted); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+    .badge-active { background: rgba(63,185,80,0.2); color: var(--success); }
+    .badge-expired { background: rgba(248,81,73,0.2); color: var(--danger); }
+    .badge-revoked { background: rgba(210,153,34,0.2); color: var(--warning); }
+    .badge-pending { background: rgba(88,166,255,0.2); color: var(--accent); }
+    .badge-free { background: rgba(210,153,34,0.2); color: var(--warning); }
+    .badge-starter { background: rgba(88,166,255,0.2); color: var(--accent); }
+    .badge-pro { background: rgba(63,185,80,0.2); color: var(--success); }
+    .badge-ultra { background: rgba(187,85,255,0.2); color: #bb55ff; }
+    .badge-max { background: rgba(248,81,73,0.2); color: var(--danger); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .stat-value { font-size: 32px; font-weight: 700; color: var(--fg); }
+    .stat-label { font-size: 13px; color: var(--fg-muted); margin-top: 4px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+    .modal.open { display: flex; }
+    .modal-content { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .modal-title { font-size: 18px; font-weight: 600; }
+    .modal-close { background: none; color: var(--fg-muted); font-size: 24px; line-height: 1; padding: 0; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    .tab { padding: 10px 16px; background: none; color: var(--fg-muted); border-radius: 6px 6px 0 0; font-size: 13px; }
+    .tab.active { color: var(--fg); background: var(--bg); border-bottom: 2px solid var(--accent); }
+    .tab-content { display: none; } .tab-content.active { display: block; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--bg-elevated); position: sticky; top: 0; z-index: 50; }
+    .header-left { display: flex; align-items: center; gap: 16px; }
+    .logo { font-size: 20px; font-weight: 700; color: var(--fg); }
+    .nav { display: flex; gap: 4px; }
+    .nav-btn { padding: 8px 16px; background: none; color: var(--fg-muted); border-radius: 6px; font-size: 13px; }
+    .nav-btn.active, .nav-btn:hover { color: var(--fg); background: var(--bg); }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .user-menu { position: relative; }
+    .user-btn { display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--fg); font-size: 13px; }
+    .dropdown { position: absolute; right: 0; top: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px; min-width: 180px; margin-top: 8px; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .dropdown.open { display: block; }
+    .dropdown-item { display: block; width: 100%; text-align: left; padding: 8px 12px; background: none; color: var(--fg); border: none; border-radius: 4px; font-size: 13px; }
+    .dropdown-item:hover { background: var(--bg-elevated); }
+    .dropdown-divider { height: 1px; background: var(--border); margin: 8px 0; }
+    .main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+    .page-title { font-size: 24px; font-weight: 600; margin-bottom: 8px; }
+    .page-subtitle { color: var(--fg-muted); margin-bottom: 24px; }
+    .actions { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+    .search-box { position: relative; flex: 1; max-width: 300px; }
+    .search-box input { padding-left: 36px; }
+    .search-box svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--fg-muted); width: 16px; height: 16px; }
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--fg-muted); }
+    .empty-state svg { width: 64px; height: 64px; margin-bottom: 16px; opacity: 0.5; }
+    .grant-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .grant-form .form-row { grid-template-columns: 1fr; } .stats-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">DEMON GROUP</div>
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-btn" data-tab="customers">Customers</button>
+        <button class="nav-btn" data-tab="licenses">Licenses</button>
+        <button class="nav-btn" data-tab="free-access">Free Access</button>
+        <button class="nav-btn" data-tab="plans">Plans</button>
+        <button class="nav-btn" data-tab="admin">Admin</button>
+      </nav>
+    </div>
+    <div class="header-right">
+      <div class="user-menu">
+        <button class="user-btn" id="userBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="userName">Owner</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown" id="userDropdown">
+          <button class="dropdown-item" data-tab="profile">Profile</button>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Dashboard Tab -->
+    <section class="tab-content active" id="tab-dashboard">
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Overview of your DEMON GROUP business</p>
+
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card"><div class="stat-value" id="statCustomers">-</div><div class="stat-label">Total Customers</div></div>
+        <div class="stat-card"><div class="stat-value" id="statLicenses">-</div><div class="stat-label">Active Licenses</div></div>
+        <div class="stat-card"><div class="stat-value" id="statFreeActive">-</div><div class="stat-label">Active Free Trials</div></div>
+        <div class="stat-card"><div class="stat-value" id="statFreeGranted">-</div><div class="stat-label">Free Access Granted</div></div>
+        <div class="stat-card"><div class="stat-value" id="statRevenue">-</div><div class="stat-label">Est. Monthly Revenue</div></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 16px;">Plan Distribution</h3>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Plan</th><th>Active Licenses</th></tr></thead>
+            <tbody id="planDistribution"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customers Tab -->
+    <section class="tab-content" id="tab-customers">
+      <h1 class="page-title">Customers</h1>
+      <p class="page-subtitle">Manage customer accounts</p>
+      <div class="actions">
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" id="customerSearch" placeholder="Search customers..."></div>
+        <button class="btn-primary" id="addCustomerBtn">Add Customer</button>
+      </div>
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Email</th><th>Name</th><th>Company</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+            <tbody id="customersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Licenses Tab -->
+    <section class="tab-content" id="tab-licenses">
+      <h1 class="page-title">Licenses</h1>
+      <p class="page-subtitle">Manage license keys</p>
+      <div class="actions">
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" id="licenseSearch" placeholder="Search licenses..."></div>
+        <button class="btn-primary" id="addLicenseBtn">Create License</button>
+      </div>
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Key</th><th>Plan</th><th>Status</th><th>Customer</th><th>Issued</th><th>Expires</th><th>Device</th><th>Actions</th></tr></thead>
+            <tbody id="licensesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Access Tab -->
+    <section class="tab-content" id="tab-free-access">
+      <h1 class="page-title">Free Access Grants</h1>
+      <p class="page-subtitle">Grant 12-hour free access to family, testers, and friends</p>
+      <div class="actions">
+        <button class="btn-primary" id="grantFreeBtn">Grant Free Access</button>
+        <select id="freeFilter" style="width: auto;">
+          <option value="">All Grants</option>
+          <option value="unused">Unused</option>
+          <option value="used">Used</option>
+        </select>
+      </div>
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead><tr><th>License Key</th><th>Granted To</th><th>Reason</th><th>Granted By</th><th>Granted At</th><th>Expires At</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="freeAccessTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans Tab -->
+    <section class="tab-content" id="tab-plans">
+      <h1 class="page-title">Plan Configuration</h1>
+      <p class="page-subtitle">View and manage plan tiers</p>
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Plan</th><th>Price</th><th>Duration</th><th>Employees</th><th>Projects</th><th>Departments</th><th>HR</th><th>API</th><th>SSO</th></tr></thead>
+            <tbody id="plansTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Tab -->
+    <section class="tab-content" id="tab-admin">
+      <h1 class="page-title">Admin Users</h1>
+      <p class="page-subtitle">Manage dashboard administrators (Owner only)</p>
+      <div class="actions">
+        <button class="btn-primary" id="addAdminBtn">Add Admin</button>
+      </div>
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Created</th><th>Last Login</th><th>Actions</th></tr></thead>
+            <tbody id="adminTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Modal Title</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let currentUser = null;
+    let currentTab = 'dashboard';
+
+    // API helper
+    async function api(path, options = {}) {
+      const res = await fetch('/api' + path, {
+        ...options,
+        headers: { 'Content-Type': 'application/json', ...options.headers },
+        credentials: 'include'
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    // Modal helpers
+    function openModal(title, bodyHtml) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+      document.getElementById('modal').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+    }
+    document.getElementById('modalClose').onclick = closeModal;
+    document.getElementById('modal').onclick = (e) => { if (e.target === e.currentTarget) closeModal(); };
+
+    // Tab navigation
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === 'tab-' + tab));
+      loadTabData(tab);
+    }
+
+    // User dropdown
+    document.getElementById('userBtn').onclick = () => {
+      document.getElementById('userDropdown').classList.toggle('open');
+    };
+    document.getElementById('logoutBtn').onclick = async () => {
+      await api('/auth/logout', { method: 'POST' });
+      window.location.reload();
+    };
+    document.querySelectorAll('.dropdown-item[data-tab]').forEach(item => {
+      item.onclick = () => { switchTab(item.dataset.tab); document.getElementById('userDropdown').classList.remove('open'); };
+    });
+
+    // Load current user
+    async function loadUser() {
+      try {
+        const data = await api('/auth/me');
+        currentUser = data.user;
+        document.getElementById('userName').textContent = data.user.username;
+        // Show/hide admin tab
+        document.querySelector('.nav-btn[data-tab="admin"]').style.display = data.user.role === 'owner' ? 'block' : 'none';
+      } catch {
+        window.location.href = '/login.html';
+      }
+    }
+
+    // Dashboard
+    async function loadDashboard() {
+      try {
+        const data = await api('/dashboard/stats');
+        document.getElementById('statCustomers').textContent = data.totalCustomers;
+        document.getElementById('statLicenses').textContent = data.activeLicenses;
+        document.getElementById('statFreeActive').textContent = data.freeTrialsActive;
+        document.getElementById('statFreeGranted').textContent = data.freeTrialsGranted;
+        document.getElementById('statRevenue').textContent = '$' + data.revenueEstimate.toLocaleString();
+
+        const planDist = document.getElementById('planDistribution');
+        planDist.innerHTML = Object.entries(data.planDistribution).map(([plan, count]) =>
+          `<tr><td><span class="badge badge-${plan}">${plan}</span></td><td>${count}</td></tr>`
+        ).join('') || '<tr><td colspan="2" style="text-align:center;color:var(--fg-muted)">No active licenses</td></tr>';
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // Customers
+    async function loadCustomers() {
+      try {
+        const data = await api('/customers');
+        const tbody = document.getElementById('customersTable');
+        tbody.innerHTML = data.customers.map(c => `
+          <tr>
+            <td>${c.email}</td>
+            <td>${c.name}</td>
+            <td>${c.company_name || '-'}</td>
+            <td><span class="badge badge-${c.status}">${c.status}</span></td>
+            <td>${new Date(c.created_at).toLocaleDateString()}</td>
+            <td>
+              <button class="btn-ghost" onclick="viewCustomer('${c.id}')">View</button>
+              <button class="btn-ghost" onclick="editCustomer('${c.id}')">Edit</button>
+            </td>
+          </tr>
+        `).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--fg-muted)">No customers</td></tr>';
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    document.getElementById('customerSearch').oninput = debounce(() => loadCustomers(), 300);
+    document.getElementById('addCustomerBtn').onclick = () => showCustomerModal();
+
+    function showCustomerModal(customer = null) {
+      const isEdit = !!customer;
+      openModal(isEdit ? 'Edit Customer' : 'Add Customer', `
+        <form id="customerForm" class="grant-form">
+          ${isEdit ? `<input type="hidden" name="id" value="${customer.id}">` : ''}
+          <div class="form-group"><label>Email</label><input type="email" name="email" value="${customer?.email || ''}" ${isEdit ? 'readonly' : 'required'}></div>
+          <div class="form-group"><label>Name</label><input type="text" name="name" value="${customer?.name || ''}" required></div>
+          <div class="form-group"><label>Company</label><input type="text" name="companyName" value="${customer?.company_name || ''}"></div>
+          <div class="form-group"><label>Status</label><select name="status"><option value="active" ${customer?.status === 'active' ? 'selected' : ''}>Active</option><option value="suspended" ${customer?.status === 'suspended' ? 'selected' : ''}>Suspended</option><option value="deleted" ${customer?.status === 'deleted' ? 'selected' : ''}>Deleted</option></select></div>
+          <div class="form-group"><label>Notes</label><textarea name="notes" rows="3">${customer?.notes || ''}</textarea></div>
+          <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px;">
+            <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn-primary">${isEdit ? 'Save' : 'Create'}</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('customerForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const data = Object.fromEntries(new FormData(form));
+        try {
+          if (isEdit) {
+            await api('/customers/' + data.id, { method: 'PUT', body: JSON.stringify(data) });
+          } else {
+            await api('/customers', { method: 'POST', body: JSON.stringify(data) });
+          }
+          closeModal();
+          loadCustomers();
+        } catch (err) { alert(err.message); }
+      };
+    }
+
+    window.viewCustomer = async (id) => {
+      const data = await api('/customers/' + id);
+      openModal('Customer Details', `
+        <div style="display:grid;gap:12px;">
+          <div><strong>Email:</strong> ${data.customer.email}</div>
+          <div><strong>Name:</strong> ${data.customer.name}</div>
+          <div><strong>Company:</strong> ${data.customer.company_name || '-'}</div>
+          <div><strong>Status:</strong> <span class="badge badge-${data.customer.status}">${data.customer.status}</span></div>
+          <div><strong>Created:</strong> ${new Date(data.customer.created_at).toLocaleString()}</div>
+          <div><strong>Notes:</strong> ${data.customer.notes || '-'}</div>
+        </div>
+        <h4 style="margin:20px 0 12px;">Licenses (${data.licenses.length})</h4>
+        <div class="table-container">
+          <table><thead><tr><th>Key</th><th>Plan</th><th>Status</th><th>Issued</th><th>Expires</th></tr></thead>
+          <tbody>${data.licenses.map(l => `<tr><td>${l.key}</td><td><span class="badge badge-${l.plan}">${l.plan}</span></td><td><span class="badge badge-${l.status}">${l.status}</span></td><td>${new Date(l.issued_at).toLocaleDateString()}</td><td>${l.expires_at ? new Date(l.expires_at).toLocaleDateString() : 'Never'}</td></tr>`).join('')}</tbody>
+          </table>
+        </div>
+        <h4 style="margin:20px 0 12px;">Free Access Grants (${data.grants.length})</h4>
+        <div class="table-container">
+          <table><thead><tr><th>License</th><th>Reason</th><th>Granted</th><th>Expires</th><th>Used</th></tr></thead>
+          <tbody>${data.grants.map(g => `<tr><td>${g.license_key}</td><td>${g.reason}</td><td>${new Date(g.granted_at).toLocaleString()}</td><td>${new Date(g.expires_at).toLocaleString()}</td><td>${g.used ? 'Yes' : 'No'}</td></tr>`).join('')}</tbody></table>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px;">
+          <button class="btn-secondary" onclick="closeModal()">Close</button>
+          <button class="btn-primary" onclick="closeModal(); showCustomerModal(${JSON.stringify(data.customer).replace(/"/g, '&quot;')})">Edit</button>
+        </div>
+      `);
+    };
+
+    window.editCustomer = (id) => {
+      const row = document.querySelector(`#customersTable tr button[onclick*="${id}"]`).closest('tr');
+      // Just redirect to view which has edit button
+      viewCustomer(id);
+    };
+
+    // Licenses
+    async function loadLicenses() {
+      try {
+        const data = await api('/licenses');
+        const tbody = document.getElementById('licensesTable');
+        tbody.innerHTML = data.licenses.map(l => `
+          <tr>
+            <td><code style="font-size:11px;">${l.key}</code></td>
+            <td><span class="badge badge-${l.plan}">${l.plan}</span></td>
+            <td><span class="badge badge-${l.status}">${l.status}</span></td>
+            <td>${l.customer_id}</td>
+            <td>${new Date(l.issued_at).toLocaleDateString()}</td>
+            <td>${l.expires_at ? new Date(l.expires_at).toLocaleDateString() : 'Never'}</td>
+            <td>${l.device_id ? '<span style="color:var(--success)">●</span>' : '<span style="color:var(--fg-muted)">○</span>'}</td>
+            <td>
+              ${l.status === 'active' ? `<button class="btn-danger" onclick="revokeLicense('${l.key}')">Revoke</button>` : ''}
+              <button class="btn-secondary" onclick="extendLicense('${l.key}')">Extend</button>
+            </td>
+          </tr>
+        `).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--fg-muted)">No licenses</td></tr>';
+      } catch (e) { console.error(e); }
+    }
+
+    document.getElementById('licenseSearch').oninput = debounce(() => loadLicenses(), 300);
+    document.getElementById('addLicenseBtn').onclick = () => showLicenseModal();
+
+    function showLicenseModal() {
+      openModal('Create License', `
+        <form id="licenseForm" class="grant-form">
+          <div class="form-row">
+            <div class="form-group"><label>Plan</label><select name="plan" required><option value="starter">Starter</option><option value="pro">Pro</option><option value="ultra">Ultra</option><option value="max">Max</option><option value="free">Free (12hr)</option></select></div>
+            <div class="form-group"><label>Customer ID</label><input type="text" name="customerId" placeholder="cust_xxx" required></div>
+          </div>
+          <div class="form-group"><label>Duration (days)</label><input type="number" name="durationDays" value="30" min="1"></div>
+          <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px;">
+            <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn-primary">Create</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('licenseForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.target));
+        data.durationDays = parseInt(data.durationDays);
+        try {
+          await api('/licenses', { method: 'POST', body: JSON.stringify(data) });
+          closeModal();
+          loadLicenses();
+          loadDashboard();
+        } catch (err) { alert(err.message); }
+      };
+    }
+
+    window.revokeLicense = async (key) => {
+      if (!confirm('Revoke this license?')) return;
+      try {
+        await api('/licenses/' + key + '/revoke', { method: 'POST' });
+        loadLicenses();
+        loadDashboard();
+      } catch (err) { alert(err.message); }
+    };
+
+    window.extendLicense = (key) => {
+      const days = prompt('Additional days:', '30');
+      if (!days) return;
+      api('/licenses/' + key + '/extend', { method: 'POST', body: JSON.stringify({ additionalDays: parseInt(days) }) })
+        .then(() => { loadLicenses(); loadDashboard(); })
+        .catch(err => alert(err.message));
+    };
+
+    // Free Access
+    async function loadFreeAccess() {
+      try {
+        const used = document.getElementById('freeFilter').value;
+        const data = await api('/free-access' + (used ? '?used=' + (used === 'used') : ''));
+        const tbody = document.getElementById('freeAccessTable');
+        tbody.innerHTML = data.grants.map(g => `
+          <tr>
+            <td><code style="font-size:11px;">${g.license_key}</code></td>
+            <td>${g.granted_to_name} &lt;${g.granted_to_email}&gt;</td>
+            <td><span class="badge badge-${g.reason}">${g.reason}</span></td>
+            <td>${g.granted_by}</td>
+            <td>${new Date(g.granted_at).toLocaleString()}</td>
+            <td>${new Date(g.expires_at).toLocaleString()}</td>
+            <td>${g.used ? '<span class="badge badge-revoked">Used</span>' : '<span class="badge badge-active">Active</span>'}</td>
+            <td>${!g.used ? `<button class="btn-danger" onclick="revokeGrant(${g.id})">Revoke</button>` : ''}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--fg-muted)">No free access grants</td></tr>';
+      } catch (e) { console.error(e); }
+    }
+
+    document.getElementById('freeFilter').onchange = loadFreeAccess;
+    document.getElementById('grantFreeBtn').onclick = () => showGrantModal();
+
+    function showGrantModal() {
+      openModal('Grant Free Access (12 hours)', `
+        <form id="grantForm" class="grant-form">
+          <div class="form-row">
+            <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="mom@example.com" required></div>
+            <div class="form-group"><label>Name</label><input type="text" name="name" placeholder="Mom" required></div>
+          </div>
+          <div class="form-group"><label>Reason</label><select name="reason" required><option value="family">Family</option><option value="tester">Tester</option><option value="friend">Friend</option><option value="other">Other</option></select></div>
+          <div class="form-group"><label>Notes</label><textarea name="notes" rows="2" placeholder="Optional notes..."></textarea></div>
+          <div class="form-group"><label>Duration (hours)</label><input type="number" name="durationHours" value="12" min="1" max="168"></div>
+          <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px;">
+            <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn-primary">Grant Access</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('grantForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.target));
+        data.durationHours = parseInt(data.durationHours);
+        try {
+          const result = await api('/free-access/grant', { method: 'POST', body: JSON.stringify(data) });
+          closeModal();
+          loadFreeAccess();
+          loadDashboard();
+          alert(`Free access granted!\nLicense Key: ${result.grant.licenseKey}\nExpires: ${new Date(result.grant.expiresAt).toLocaleString()}`);
+        } catch (err) { alert(err.message); }
+      };
+    }
+
+    window.revokeGrant = async (id) => {
+      if (!confirm('Revoke this free access grant?')) return;
+      try {
+        await api('/free-access/' + id + '/revoke', { method: 'POST' });
+        loadFreeAccess();
+        loadDashboard();
+      } catch (err) { alert(err.message); }
+    };
+
+    // Plans
+    async function loadPlans() {
+      try {
+        const data = await api('/plans');
+        document.getElementById('plansTable').innerHTML = data.plans.map(p => `
+          <tr>
+            <td><strong>${p.name}</strong></td>
+            <td>$${p.price}/${p.durationHours ? p.durationHours + 'hr' : p.durationDays + 'd'}</td>
+            <td>${p.features.employees === -1 ? 'Unlimited' : p.features.employees}</td>
+            <td>${p.features.projects === -1 ? 'Unlimited' : p.features.projects}</td>
+            <td>${p.features.departments === -1 ? 'Unlimited' : p.features.departments}</td>
+            <td>${p.features.hr === true ? 'Full' : p.features.hr === 'full' ? 'Full' : p.features.hr ? 'Basic' : 'No'}</td>
+            <td>${p.features.api ? 'Yes' : 'No'}</td>
+            <td>${p.features.sso ? 'Yes' : 'No'}</td>
+          </tr>
+        `).join('');
+      } catch (e) { console.error(e); }
+    }
+
+    // Admin users
+    async function loadAdmins() {
+      try {
+        const data = await api('/admin/users');
+        document.getElementById('adminTable').innerHTML = data.users.map(u => `
+          <tr>
+            <td>${u.username}</td>
+            <td>${u.email}</td>
+            <td><span class="badge badge-${u.role}">${u.role}</span></td>
+            <td>${new Date(u.created_at).toLocaleDateString()}</td>
+            <td>${u.last_login_at ? new Date(u.last_login_at).toLocaleString() : 'Never'}</td>
+            <td>${u.username !== 'owner' ? `<button class="btn-danger" onclick="deleteAdmin(${u.id})">Delete</button>` : ''}</td>
+          </tr>
+        `).join('');
+      } catch (e) { console.error(e); }
+    }
+
+    document.getElementById('addAdminBtn').onclick = () => {
+      openModal('Add Admin User', `
+        <form id="adminForm" class="grant-form">
+          <div class="form-row">
+            <div class="form-group"><label>Username</label><input type="text" name="username" required></div>
+            <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+          </div>
+          <div class="form-group"><label>Password</label><input type="password" name="password" required minlength="8"></div>
+          <div class="form-group"><label>Role</label><select name="role"><option value="admin">Admin</option><option value="owner">Owner</option></select></div>
+          <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px;">
+            <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn-primary">Create</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('adminForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.target));
+        try {
+          await api('/admin/users', { method: 'POST', body: JSON.stringify(data) });
+          closeModal();
+          loadAdmins();
+        } catch (err) { alert(err.message); }
+      };
+    };
+
+    window.deleteAdmin = async (id) => {
+      if (!confirm('Delete this admin user?')) return;
+      // Not implemented - would need DELETE endpoint
+      alert('Delete not implemented yet');
+    };
+
+    // Tab loader
+    async function loadTabData(tab) {
+      switch (tab) {
+        case 'dashboard': await loadDashboard(); break;
+        case 'customers': await loadCustomers(); break;
+        case 'licenses': await loadLicenses(); break;
+        case 'free-access': await loadFreeAccess(); break;
+        case 'plans': await loadPlans(); break;
+        case 'admin': await loadAdmins(); break;
+      }
+    }
+
+    // Debounce helper
+    function debounce(fn, ms) { let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); }; }
+
+    // Login check
+    (async () => {
+      try {
+        await loadUser();
+        await loadTabData(currentTab);
+      } catch {
+        window.location.href = '/login.html';
+      }
+    })();
+  </script>
+</body>
+</html>
