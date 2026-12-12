@@ -1,0 +1,152 @@
+{
+  "id": "a5e80b1e-5fd2-4556-9909-1ebad07b715a",
+  "name": "CEO",
+  "email": "ceo@myaicompany.demo",
+  "role": "ceo",
+  "department": "executive",
+  "title": "Chief Executive Officer",
+  "skills": [
+    {
+      "name": "Strategic Leadership",
+      "category": "soft",
+      "proficiency": 5,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Business Strategy",
+      "category": "domain",
+      "proficiency": 5,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Fundraising",
+      "category": "domain",
+      "proficiency": 4,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Decision Making",
+      "category": "soft",
+      "proficiency": 5,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Public Speaking",
+      "category": "soft",
+      "proficiency": 4,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Negotiation",
+      "category": "soft",
+      "proficiency": 4,
+      "verified": false,
+      "source": "self-reported"
+    }
+  ],
+  "workHistory": [],
+  "hiredAt": "2026-12-12T00:38:33.427Z",
+  "status": "active",
+  "directReports": [
+    "27e035a6-6fdc-4745-aa16-54d9739194a8",
+    "51ad96bd-1873-47e1-95e6-0575f7be07f4"
+  ],
+  "permissions": [
+    {
+      "resource": "employee",
+      "actions": [
+        "read"
+      ],
+      "scope": "own"
+    },
+    {
+      "resource": "project",
+      "actions": [
+        "read",
+        "write"
+      ],
+      "scope": "own"
+    },
+    {
+      "resource": "memory",
+      "actions": [
+        "read",
+        "write"
+      ],
+      "scope": "own"
+    },
+    {
+      "resource": "employee",
+      "actions": [
+        "read",
+        "write",
+        "hire",
+        "fire"
+      ],
+      "scope": "global"
+    },
+    {
+      "resource": "department",
+      "actions": [
+        "read",
+        "write",
+        "admin"
+      ],
+      "scope": "global"
+    },
+    {
+      "resource": "project",
+      "actions": [
+        "read",
+        "write",
+        "admin"
+      ],
+      "scope": "global"
+    },
+    {
+      "resource": "verification",
+      "actions": [
+        "read",
+        "verify"
+      ],
+      "scope": "global"
+    },
+    {
+      "resource": "license",
+      "actions": [
+        "read",
+        "admin"
+      ],
+      "scope": "global"
+    },
+    {
+      "resource": "billing",
+      "actions": [
+        "read",
+        "budget"
+      ],
+      "scope": "global"
+    },
+    {
+      "resource": "config",
+      "actions": [
+        "read",
+        "configure"
+      ],
+      "scope": "global"
+    },
+    {
+      "resource": "audit",
+      "actions": [
+        "read"
+      ],
+      "scope": "global"
+    }
+  ],
+  "metadata": {}
+}

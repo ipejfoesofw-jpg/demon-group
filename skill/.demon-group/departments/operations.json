@@ -1,0 +1,37 @@
+{
+  "id": "bd1e657b-d248-4176-b163-2ad27c438c9e",
+  "name": "operations",
+  "displayName": "Operations",
+  "description": "Business operations, process optimization, and vendor management",
+  "budget": {
+    "allocated": 0,
+    "spent": 0,
+    "currency": "USD"
+  },
+  "kpis": [
+    {
+      "name": "Process Efficiency",
+      "target": 85,
+      "current": 0,
+      "unit": "%",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Vendor SLA Compliance",
+      "target": 99,
+      "current": 0,
+      "unit": "%",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Operational Cost Ratio",
+      "target": 15,
+      "current": 0,
+      "unit": "% of revenue",
+      "frequency": "quarterly"
+    }
+  ],
+  "createdAt": "2026-12-12T00:40:31.321Z",
+  "members": [],
+  "subDepartments": []
+}

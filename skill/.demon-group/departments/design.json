@@ -1,0 +1,37 @@
+{
+  "id": "9a3f4af5-4081-472e-94f8-f33a78c39a02",
+  "name": "design",
+  "displayName": "Design",
+  "description": "User experience, interface design, and design systems",
+  "budget": {
+    "allocated": 0,
+    "spent": 0,
+    "currency": "USD"
+  },
+  "kpis": [
+    {
+      "name": "Design System Coverage",
+      "target": 90,
+      "current": 0,
+      "unit": "%",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Usability Test Score",
+      "target": 85,
+      "current": 0,
+      "unit": "score",
+      "frequency": "quarterly"
+    },
+    {
+      "name": "Design Review Turnaround",
+      "target": 48,
+      "current": 0,
+      "unit": "hours",
+      "frequency": "weekly"
+    }
+  ],
+  "createdAt": "2026-12-12T00:40:31.320Z",
+  "members": [],
+  "subDepartments": []
+}

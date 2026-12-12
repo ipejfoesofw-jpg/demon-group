@@ -1,0 +1,37 @@
+{
+  "id": "52ee9dac-3cdc-4ee7-86bd-ae8d4b10bef2",
+  "name": "legal",
+  "displayName": "Legal",
+  "description": "Contracts, compliance, IP, and regulatory affairs",
+  "budget": {
+    "allocated": 0,
+    "spent": 0,
+    "currency": "USD"
+  },
+  "kpis": [
+    {
+      "name": "Contract Turnaround",
+      "target": 5,
+      "current": 0,
+      "unit": "days",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Compliance Score",
+      "target": 100,
+      "current": 0,
+      "unit": "%",
+      "frequency": "quarterly"
+    },
+    {
+      "name": "IP Filings",
+      "target": 4,
+      "current": 0,
+      "unit": "per year",
+      "frequency": "quarterly"
+    }
+  ],
+  "createdAt": "2026-12-12T00:40:31.322Z",
+  "members": [],
+  "subDepartments": []
+}

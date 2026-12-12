@@ -1,0 +1,44 @@
+{
+  "id": "6b48f0c1-7e96-4daa-b335-5c8aac1a6759",
+  "name": "product",
+  "displayName": "Product",
+  "description": "Product strategy, roadmap, and user experience",
+  "budget": {
+    "allocated": 0,
+    "spent": 0,
+    "currency": "USD"
+  },
+  "kpis": [
+    {
+      "name": "Feature Delivery Rate",
+      "target": 10,
+      "current": 0,
+      "unit": "per quarter",
+      "frequency": "quarterly"
+    },
+    {
+      "name": "User Satisfaction (NPS)",
+      "target": 50,
+      "current": 0,
+      "unit": "score",
+      "frequency": "quarterly"
+    },
+    {
+      "name": "Feature Adoption Rate",
+      "target": 60,
+      "current": 0,
+      "unit": "%",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Time to Market",
+      "target": 30,
+      "current": 0,
+      "unit": "days",
+      "frequency": "monthly"
+    }
+  ],
+  "createdAt": "2026-12-12T00:40:31.319Z",
+  "members": [],
+  "subDepartments": []
+}

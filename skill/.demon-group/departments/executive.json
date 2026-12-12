@@ -1,0 +1,42 @@
+{
+  "id": "a305f0b2-5115-4ccf-b1c9-717ee7021f24",
+  "name": "executive",
+  "displayName": "Executive",
+  "description": "C-suite leadership and company-wide strategy",
+  "budget": {
+    "allocated": 0,
+    "spent": 0,
+    "currency": "USD"
+  },
+  "kpis": [
+    {
+      "name": "Revenue Growth",
+      "target": 20,
+      "current": 0,
+      "unit": "% YoY",
+      "frequency": "quarterly"
+    },
+    {
+      "name": "Strategic Initiative Completion",
+      "target": 80,
+      "current": 0,
+      "unit": "%",
+      "frequency": "quarterly"
+    },
+    {
+      "name": "Stakeholder Satisfaction",
+      "target": 90,
+      "current": 0,
+      "unit": "%",
+      "frequency": "quarterly"
+    }
+  ],
+  "createdAt": "2026-12-12T00:40:31.322Z",
+  "members": [
+    "27e035a6-6fdc-4745-aa16-54d9739194a8",
+    "51ad96bd-1873-47e1-95e6-0575f7be07f4",
+    "529151b6-eaa4-4f82-8407-00da6a7f6dc3",
+    "a5e80b1e-5fd2-4556-9909-1ebad07b715a"
+  ],
+  "subDepartments": []
+}

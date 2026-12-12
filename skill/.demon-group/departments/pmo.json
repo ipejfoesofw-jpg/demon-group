@@ -1,0 +1,44 @@
+{
+  "id": "2d4e8f46-f6bc-4dc4-adfc-4f3906a64f74",
+  "name": "pmo",
+  "displayName": "Project Management Office",
+  "description": "Project governance, portfolio management, and delivery oversight",
+  "budget": {
+    "allocated": 0,
+    "spent": 0,
+    "currency": "USD"
+  },
+  "kpis": [
+    {
+      "name": "On-Time Delivery",
+      "target": 90,
+      "current": 0,
+      "unit": "%",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Budget Adherence",
+      "target": 95,
+      "current": 0,
+      "unit": "%",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Resource Utilization",
+      "target": 80,
+      "current": 0,
+      "unit": "%",
+      "frequency": "weekly"
+    },
+    {
+      "name": "Project Health Score",
+      "target": 85,
+      "current": 0,
+      "unit": "score",
+      "frequency": "weekly"
+    }
+  ],
+  "createdAt": "2026-12-12T00:40:31.322Z",
+  "members": [],
+  "subDepartments": []
+}

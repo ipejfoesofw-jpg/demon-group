@@ -1,0 +1,44 @@
+{
+  "id": "cbf6cb26-6449-49f1-a156-86fadad03592",
+  "name": "marketing",
+  "displayName": "Marketing",
+  "description": "Brand, growth, content, and customer acquisition",
+  "budget": {
+    "allocated": 0,
+    "spent": 0,
+    "currency": "USD"
+  },
+  "kpis": [
+    {
+      "name": "MQLs Generated",
+      "target": 100,
+      "current": 0,
+      "unit": "per month",
+      "frequency": "monthly"
+    },
+    {
+      "name": "CAC",
+      "target": 500,
+      "current": 0,
+      "unit": "USD",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Brand Awareness",
+      "target": 40,
+      "current": 0,
+      "unit": "%",
+      "frequency": "quarterly"
+    },
+    {
+      "name": "Content Publishing Rate",
+      "target": 8,
+      "current": 0,
+      "unit": "per month",
+      "frequency": "monthly"
+    }
+  ],
+  "createdAt": "2026-12-12T00:40:31.321Z",
+  "members": [],
+  "subDepartments": []
+}

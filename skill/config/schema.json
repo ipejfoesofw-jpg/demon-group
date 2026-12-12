@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DEMON GROUP Configuration Schema",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["license", "company", "platform"],
+  "properties": {
+    "license": {
+      "type": "object",
+      "required": ["plan"],
+      "properties": {
+        "key": { "type": "string" },
+        "plan": { "type": "string", "enum": ["starter", "pro", "ultra", "max", "free"] },
+        "deviceId": { "type": "string" },
+        "expiresAt": { "type": "string" },
+        "features": {
+          "type": "object",
+          "properties": {
+            "maxEmployees": { "type": "integer", "minimum": 1 },
+            "maxDepartments": { "type": "integer", "minimum": 1 },
+            "maxProjects": { "type": "integer", "minimum": 1 },
+            "maxAgentUsagePerMonth": { "type": "integer", "minimum": 0 },
+            "hrEnabled": { "type": "boolean" },
+            "verificationEnabled": { "type": "boolean" },
+            "integrations": { "type": "array", "items": { "type": "string" } },
+            "apiAccess": { "type": "boolean" }
+          },
+          "required": ["maxEmployees", "maxDepartments", "maxProjects", "maxAgentUsagePerMonth", "hrEnabled", "verificationEnabled", "integrations", "apiAccess"]
+        }
+      }
+    },
+    "company": {
+      "type": "object",
+      "required": ["name", "industry", "size"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "industry": { "type": "string" },
+        "size": { "type": "string", "enum": ["solo", "small", "medium", "large", "enterprise"] },
+        "description": { "type": "string", "maxLength": 500 },
+        "website": { "type": "string" },
+        "timezone": { "type": "string", "default": "UTC" },
+        "language": { "type": "string", "default": "en" }
+      }
+    },
+    "platform": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "enum": ["claude-code", "codex"] },
+        "version": { "type": "string" },
+        "configPath": { "type": "string" }
+      }
+    },
+    "backend": {
+      "type": "object",
+      "properties": {
+        "apiUrl": { "type": "string", "format": "uri", "default": "https://api.demon-group.com" },
+        "licenseUrl": { "type": "string", "format": "uri", "default": "https://license.demon-group.com" },
+        "portalUrl": { "type": "string", "format": "uri", "default": "https://portal.demon-group.com" },
+        "timeoutMs": { "type": "integer", "default": 30000, "minimum": 5000 },
+        "retryAttempts": { "type": "integer", "default": 3, "minimum": 0 }
+      }
+    },
+    "employees": {
+      "type": "object",
+      "properties": {
+        "autoHire": { "type": "boolean", "default": false },
+        "skillDiscovery": { "type": "boolean", "default": true },
+        "performanceTracking": { "type": "boolean", "default": true },
+        "workHistoryRetentionDays": { "type": "integer", "default": 365, "minimum": 30 }
+      }
+    },
+    "departments": {
+      "type": "object",
+      "properties": {
+        "requiredDepartments": { "type": "array", "items": { "type": "string" }, "default": ["engineering", "product", "hr", "finance", "verification"] },
+        "custom": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "mandatory": { "type": "boolean", "default": true },
+        "adversarialReview": { "type": "boolean", "default": true },
+        "autoRejectOnFailure": { "type": "boolean", "default": false },
+        "timeoutMinutes": { "type": "integer", "default": 30, "minimum": 5 }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "properties": {
+        "storagePath": { "type": "string", "default": ".demon-group/memory" },
+        "maxSizeMb": { "type": "integer", "default": 100, "minimum": 10 },
+        "encryption": { "type": "boolean", "default": true },
+        "syncIntervalMinutes": { "type": "integer", "default": 60, "minimum": 5 }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "properties": {
+        "defaultRole": { "type": "string", "enum": ["viewer", "contributor", "admin"], "default": "contributor" },
+        "enforceRbac": { "type": "boolean", "default": true },
+        "auditLog": { "type": "boolean", "default": true }
+      }
+    },
+    "projects": {
+      "type": "object",
+      "properties": {
+        "isolationMode": { "type": "string", "enum": ["strict", "shared", "hybrid"], "default": "strict" },
+        "maxConcurrent": { "type": "integer", "default": 5, "minimum": 1 },
+        "defaultTemplate": { "type": "string" }
+      }
+    }
+  }
+}

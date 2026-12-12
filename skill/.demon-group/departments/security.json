@@ -1,0 +1,44 @@
+{
+  "id": "2432e433-32e2-42f7-b044-44041c82752d",
+  "name": "security",
+  "displayName": "Security",
+  "description": "Information security, privacy, and risk management",
+  "budget": {
+    "allocated": 0,
+    "spent": 0,
+    "currency": "USD"
+  },
+  "kpis": [
+    {
+      "name": "Vulnerability MTTR",
+      "target": 7,
+      "current": 0,
+      "unit": "days",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Security Training Completion",
+      "target": 100,
+      "current": 0,
+      "unit": "%",
+      "frequency": "quarterly"
+    },
+    {
+      "name": "Incident Count",
+      "target": 0,
+      "current": 0,
+      "unit": "per quarter",
+      "frequency": "quarterly"
+    },
+    {
+      "name": "Compliance Audit Score",
+      "target": 95,
+      "current": 0,
+      "unit": "%",
+      "frequency": "quarterly"
+    }
+  ],
+  "createdAt": "2026-12-12T00:40:31.322Z",
+  "members": [],
+  "subDepartments": []
+}

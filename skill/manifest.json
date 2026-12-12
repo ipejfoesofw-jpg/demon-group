@@ -1,0 +1,38 @@
+{
+  "name": "demon-group",
+  "version": "0.1.0",
+  "description": "Proprietary commercial AI company operating system and universal Claude Code / Codex skill",
+  "author": "DEMON GROUP",
+  "license": "Proprietary",
+  "private": true,
+  "platforms": ["claude-code", "codex"],
+  "entrypoints": {
+    "claude-code": "skill/claude-code/main.ts",
+    "codex": "skill/codex/main.ts"
+  },
+  "configuration": {
+    "schema": "skill/config/schema.json",
+    "defaults": "skill/config/defaults.json"
+  },
+  "dependencies": {
+    "runtime": ["node>=20.0.0"],
+    "claude-code": ["@anthropic-ai/claude-code"],
+    "codex": ["@openai/codex"]
+  },
+  "capabilities": [
+    "company-management",
+    "employee-management",
+    "department-management",
+    "project-management",
+    "hr-recruitment",
+    "verification",
+    "memory",
+    "permissions",
+    "licensing",
+    "billing"
+  ],
+  "permissions": {
+    "required": ["fs.read", "fs.write", "net.http", "process.exec"],
+    "optional": ["net.websocket", "cli.npm"]
+  }
+}

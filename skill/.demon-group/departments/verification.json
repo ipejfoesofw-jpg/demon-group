@@ -1,0 +1,44 @@
+{
+  "id": "87775742-ff38-4ff3-8796-b2846df19ec7",
+  "name": "verification",
+  "displayName": "Verification",
+  "description": "Independent quality assurance, adversarial review, and compliance verification",
+  "budget": {
+    "allocated": 0,
+    "spent": 0,
+    "currency": "USD"
+  },
+  "kpis": [
+    {
+      "name": "Review Coverage",
+      "target": 100,
+      "current": 0,
+      "unit": "%",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Defect Detection Rate",
+      "target": 90,
+      "current": 0,
+      "unit": "%",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Review Turnaround",
+      "target": 24,
+      "current": 0,
+      "unit": "hours",
+      "frequency": "weekly"
+    },
+    {
+      "name": "False Positive Rate",
+      "target": 5,
+      "current": 0,
+      "unit": "%",
+      "frequency": "monthly"
+    }
+  ],
+  "createdAt": "2026-12-12T00:40:31.322Z",
+  "members": [],
+  "subDepartments": []
+}

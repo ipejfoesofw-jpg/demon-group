@@ -1,0 +1,116 @@
+{
+  "id": "27e035a6-6fdc-4745-aa16-54d9739194a8",
+  "name": "COO",
+  "email": "coo@myaicompany.demo",
+  "role": "coo",
+  "department": "executive",
+  "title": "Chief Operating Officer",
+  "skills": [
+    {
+      "name": "Operations Management",
+      "category": "domain",
+      "proficiency": 5,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Process Optimization",
+      "category": "technical",
+      "proficiency": 4,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Cross-functional Leadership",
+      "category": "soft",
+      "proficiency": 5,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "OKR/KPI Management",
+      "category": "tool",
+      "proficiency": 4,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Project Management",
+      "category": "tool",
+      "proficiency": 4,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Change Management",
+      "category": "soft",
+      "proficiency": 4,
+      "verified": false,
+      "source": "self-reported"
+    }
+  ],
+  "workHistory": [],
+  "hiredAt": "2026-12-12T00:38:33.428Z",
+  "status": "active",
+  "directReports": [],
+  "permissions": [
+    {
+      "resource": "employee",
+      "actions": [
+        "read"
+      ],
+      "scope": "own"
+    },
+    {
+      "resource": "project",
+      "actions": [
+        "read",
+        "write"
+      ],
+      "scope": "own"
+    },
+    {
+      "resource": "memory",
+      "actions": [
+        "read",
+        "write"
+      ],
+      "scope": "own"
+    },
+    {
+      "resource": "employee",
+      "actions": [
+        "read",
+        "write"
+      ],
+      "scope": "company"
+    },
+    {
+      "resource": "department",
+      "actions": [
+        "read",
+        "write"
+      ],
+      "scope": "company"
+    },
+    {
+      "resource": "project",
+      "actions": [
+        "read",
+        "write",
+        "admin"
+      ],
+      "scope": "company"
+    },
+    {
+      "resource": "config",
+      "actions": [
+        "read",
+        "configure"
+      ],
+      "scope": "company"
+    }
+  ],
+  "metadata": {},
+  "managerId": "a5e80b1e-5fd2-4556-9909-1ebad07b715a"
+}

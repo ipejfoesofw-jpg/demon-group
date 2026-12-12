@@ -1,0 +1,123 @@
+{
+  "license": {
+    "key": "dg_abcdefghijklmnopqrstuvwxyz123456",
+    "plan": "free",
+    "deviceId": "",
+    "expiresAt": "2099-12-31T23:59:59.000Z",
+    "features": {
+      "maxEmployees": 3,
+      "maxDepartments": 3,
+      "maxProjects": 1,
+      "maxAgentUsagePerMonth": 100,
+      "hrEnabled": false,
+      "verificationEnabled": true,
+      "integrations": [],
+      "apiAccess": false
+    }
+  },
+  "company": {
+    "name": "My AI Company",
+    "industry": "technology",
+    "size": "solo",
+    "description": "AI-powered company operated with DEMON GROUP",
+    "website": "",
+    "timezone": "UTC",
+    "language": "en"
+  },
+  "platform": {
+    "name": "claude-code",
+    "version": "0.1.0",
+    "configPath": ""
+  },
+  "backend": {
+    "apiUrl": "https://api.demon-group.com",
+    "licenseUrl": "https://license.demon-group.com",
+    "portalUrl": "https://portal.demon-group.com",
+    "timeoutMs": 30000,
+    "retryAttempts": 3
+  },
+  "employees": {
+    "autoHire": false,
+    "skillDiscovery": true,
+    "performanceTracking": true,
+    "workHistoryRetentionDays": 365
+  },
+  "departments": {
+    "requiredDepartments": ["engineering", "product", "hr", "finance", "verification"],
+    "custom": []
+  },
+  "verification": {
+    "mandatory": true,
+    "adversarialReview": true,
+    "autoRejectOnFailure": false,
+    "timeoutMinutes": 30
+  },
+  "memory": {
+    "storagePath": ".demon-group/memory",
+    "maxSizeMb": 100,
+    "encryption": true,
+    "syncIntervalMinutes": 60
+  },
+  "permissions": {
+    "defaultRole": "contributor",
+    "enforceRbac": true,
+    "auditLog": true
+  },
+  "projects": {
+    "isolationMode": "strict",
+    "maxConcurrent": 5,
+    "defaultTemplate": "standard"
+  },
+  "planFeatures": {
+    "free": {
+      "maxEmployees": 50,
+      "maxDepartments": 10,
+      "maxProjects": 5,
+      "maxAgentUsagePerMonth": 10000,
+      "hrEnabled": false,
+      "verificationEnabled": true,
+      "integrations": [],
+      "apiAccess": false
+    },
+    "starter": {
+      "maxEmployees": 10,
+      "maxDepartments": 5,
+      "maxProjects": 5,
+      "maxAgentUsagePerMonth": 10000,
+      "hrEnabled": true,
+      "verificationEnabled": true,
+      "integrations": ["github", "linear", "slack", "api"],
+      "apiAccess": true
+    },
+    "pro": {
+      "maxEmployees": 50,
+      "maxDepartments": 10,
+      "maxProjects": 25,
+      "maxAgentUsagePerMonth": 50000,
+      "hrEnabled": true,
+      "verificationEnabled": true,
+      "integrations": ["github", "linear", "slack", "jira", "notion", "datadog", "api"],
+      "apiAccess": true
+    },
+    "ultra": {
+      "maxEmployees": 200,
+      "maxDepartments": 20,
+      "maxProjects": 100,
+      "maxAgentUsagePerMonth": 250000,
+      "hrEnabled": true,
+      "verificationEnabled": true,
+      "integrations": ["github", "linear", "slack", "jira", "notion", "datadog", "pagerduty", "sentry", "custom", "api"],
+      "apiAccess": true
+    },
+    "max": {
+      "maxEmployees": -1,
+      "maxDepartments": -1,
+      "maxProjects": -1,
+      "maxAgentUsagePerMonth": 1000000,
+      "hrEnabled": true,
+      "verificationEnabled": true,
+      "integrations": ["github", "linear", "slack", "jira", "notion", "datadog", "pagerduty", "sentry", "custom", "on-premise", "api"],
+      "apiAccess": true
+    }
+  }
+}

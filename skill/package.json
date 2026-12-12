@@ -1,0 +1,26 @@
+{
+  "name": "demon-group-skill",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/claude-code/main.js",
+  "bin": {
+    "demon-group": "dist/claude-code/main.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch claude-code/main.ts",
+    "start": "node dist/claude-code/main.js"
+  },
+  "dependencies": {
+    "@types/uuid": "^10.0.0",
+    "commander": "^12.0.0",
+    "uuid": "^14.0.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^20.0.0",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}

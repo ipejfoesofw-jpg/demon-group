@@ -1,0 +1,44 @@
+{
+  "id": "71e1c283-a527-4e7e-b0a1-717d50db54d0",
+  "name": "finance",
+  "displayName": "Finance",
+  "description": "Financial planning, accounting, compliance, and investor relations",
+  "budget": {
+    "allocated": 0,
+    "spent": 0,
+    "currency": "USD"
+  },
+  "kpis": [
+    {
+      "name": "Cash Runway",
+      "target": 18,
+      "current": 0,
+      "unit": "months",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Budget Variance",
+      "target": 5,
+      "current": 0,
+      "unit": "%",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Invoice Processing Time",
+      "target": 5,
+      "current": 0,
+      "unit": "days",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Financial Close Time",
+      "target": 10,
+      "current": 0,
+      "unit": "days",
+      "frequency": "monthly"
+    }
+  ],
+  "createdAt": "2026-12-12T00:40:31.321Z",
+  "members": [],
+  "subDepartments": []
+}

@@ -1,0 +1,125 @@
+{
+  "id": "51ad96bd-1873-47e1-95e6-0575f7be07f4",
+  "name": "CTO",
+  "email": "cto@myaicompany.demo",
+  "role": "cto",
+  "department": "executive",
+  "title": "Chief Technology Officer",
+  "skills": [
+    {
+      "name": "Software Architecture",
+      "category": "technical",
+      "proficiency": 5,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Technical Strategy",
+      "category": "domain",
+      "proficiency": 5,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Engineering Leadership",
+      "category": "soft",
+      "proficiency": 5,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Cloud Infrastructure",
+      "category": "technical",
+      "proficiency": 4,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "AI/ML Systems",
+      "category": "technical",
+      "proficiency": 4,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Security Architecture",
+      "category": "technical",
+      "proficiency": 4,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Technical Hiring",
+      "category": "soft",
+      "proficiency": 4,
+      "verified": false,
+      "source": "self-reported"
+    }
+  ],
+  "workHistory": [],
+  "hiredAt": "2026-12-12T00:38:33.430Z",
+  "status": "active",
+  "directReports": [],
+  "permissions": [
+    {
+      "resource": "employee",
+      "actions": [
+        "read"
+      ],
+      "scope": "own"
+    },
+    {
+      "resource": "project",
+      "actions": [
+        "read",
+        "write"
+      ],
+      "scope": "own"
+    },
+    {
+      "resource": "memory",
+      "actions": [
+        "read",
+        "write"
+      ],
+      "scope": "own"
+    },
+    {
+      "resource": "employee",
+      "actions": [
+        "read",
+        "write",
+        "hire"
+      ],
+      "scope": "department"
+    },
+    {
+      "resource": "project",
+      "actions": [
+        "read",
+        "write",
+        "admin"
+      ],
+      "scope": "department"
+    },
+    {
+      "resource": "verification",
+      "actions": [
+        "read",
+        "verify",
+        "admin"
+      ],
+      "scope": "global"
+    },
+    {
+      "resource": "config",
+      "actions": [
+        "read",
+        "configure"
+      ],
+      "scope": "department"
+    }
+  ],
+  "metadata": {},
+  "managerId": "a5e80b1e-5fd2-4556-9909-1ebad07b715a"
+}

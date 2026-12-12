@@ -1,0 +1,51 @@
+{
+  "id": "03ffcae7-027a-4c42-bd04-c2c77f940a58",
+  "name": "engineering",
+  "displayName": "Engineering",
+  "description": "Software development, infrastructure, and technical operations",
+  "budget": {
+    "allocated": 0,
+    "spent": 0,
+    "currency": "USD"
+  },
+  "kpis": [
+    {
+      "name": "Deployment Frequency",
+      "target": 50,
+      "current": 0,
+      "unit": "per month",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Lead Time for Changes",
+      "target": 24,
+      "current": 0,
+      "unit": "hours",
+      "frequency": "weekly"
+    },
+    {
+      "name": "Change Failure Rate",
+      "target": 5,
+      "current": 0,
+      "unit": "%",
+      "frequency": "monthly"
+    },
+    {
+      "name": "MTTR",
+      "target": 4,
+      "current": 0,
+      "unit": "hours",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Code Coverage",
+      "target": 80,
+      "current": 0,
+      "unit": "%",
+      "frequency": "weekly"
+    }
+  ],
+  "createdAt": "2026-12-12T00:40:31.317Z",
+  "members": [],
+  "subDepartments": []
+}

@@ -1,0 +1,44 @@
+{
+  "id": "24874b9f-b97e-4b47-9ad9-210c38cb15b3",
+  "name": "hr",
+  "displayName": "Human Resources",
+  "description": "Recruitment, employee experience, compensation, and culture",
+  "budget": {
+    "allocated": 0,
+    "spent": 0,
+    "currency": "USD"
+  },
+  "kpis": [
+    {
+      "name": "Time to Fill",
+      "target": 30,
+      "current": 0,
+      "unit": "days",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Employee Retention",
+      "target": 90,
+      "current": 0,
+      "unit": "%",
+      "frequency": "quarterly"
+    },
+    {
+      "name": "eNPS",
+      "target": 50,
+      "current": 0,
+      "unit": "score",
+      "frequency": "quarterly"
+    },
+    {
+      "name": "Training Completion Rate",
+      "target": 95,
+      "current": 0,
+      "unit": "%",
+      "frequency": "quarterly"
+    }
+  ],
+  "createdAt": "2026-12-12T00:40:31.321Z",
+  "members": [],
+  "subDepartments": []
+}

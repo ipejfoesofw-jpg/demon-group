@@ -1,0 +1,44 @@
+{
+  "id": "aa0642a6-9e5e-4758-b173-634fda5a9aec",
+  "name": "sales",
+  "displayName": "Sales",
+  "description": "Revenue generation, pipeline management, and customer relationships",
+  "budget": {
+    "allocated": 0,
+    "spent": 0,
+    "currency": "USD"
+  },
+  "kpis": [
+    {
+      "name": "ARR",
+      "target": 1000000,
+      "current": 0,
+      "unit": "USD",
+      "frequency": "quarterly"
+    },
+    {
+      "name": "Pipeline Coverage",
+      "target": 3,
+      "current": 0,
+      "unit": "ratio",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Win Rate",
+      "target": 25,
+      "current": 0,
+      "unit": "%",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Sales Cycle Length",
+      "target": 60,
+      "current": 0,
+      "unit": "days",
+      "frequency": "monthly"
+    }
+  ],
+  "createdAt": "2026-12-12T00:40:31.321Z",
+  "members": [],
+  "subDepartments": []
+}
