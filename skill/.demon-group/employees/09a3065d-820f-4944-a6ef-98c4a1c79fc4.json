@@ -1,0 +1,89 @@
+{
+  "id": "09a3065d-820f-4944-a6ef-98c4a1c79fc4",
+  "name": "John Doe",
+  "email": "john.doe@myaicompany.demo",
+  "role": "engineer",
+  "department": "engineering",
+  "title": "Software Engineer",
+  "skills": [
+    {
+      "name": "TypeScript",
+      "category": "language",
+      "proficiency": 3,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "REST APIs",
+      "category": "technical",
+      "proficiency": 3,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Databases",
+      "category": "technical",
+      "proficiency": 3,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Git",
+      "category": "tool",
+      "proficiency": 4,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "React",
+      "category": "technical",
+      "proficiency": 3,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "Docker",
+      "category": "tool",
+      "proficiency": 3,
+      "verified": false,
+      "source": "self-reported"
+    },
+    {
+      "name": "CI/CD",
+      "category": "tool",
+      "proficiency": 3,
+      "verified": false,
+      "source": "self-reported"
+    }
+  ],
+  "workHistory": [],
+  "hiredAt": "2026-12-12T02:49:40.128Z",
+  "status": "active",
+  "directReports": [],
+  "permissions": [
+    {
+      "resource": "employee",
+      "actions": [
+        "read"
+      ],
+      "scope": "own"
+    },
+    {
+      "resource": "project",
+      "actions": [
+        "read",
+        "write"
+      ],
+      "scope": "own"
+    },
+    {
+      "resource": "memory",
+      "actions": [
+        "read",
+        "write"
+      ],
+      "scope": "own"
+    }
+  ],
+  "metadata": {}
+}

@@ -38,12 +38,27 @@ demon-group/
 ├── customer-portal/    # Customer-facing dashboard (license, billing, ads)
 ├── owner-dashboard/    # Private admin dashboard (customers, analytics, config)
 ├── installers/         # One-command installers per platform
-├── docs/               # Documentation
+├── docs/               # Documentation (HOW_TO_USE.md, QUICK_REFERENCE.md)
 ├── tests/              # Test suites
 ├── scripts/            # Operational scripts
 ├── .gitignore
 ├── README.md
 └── CHANGELOG.md
+```
+
+## Quick Start
+
+See **[HOW_TO_USE.md](docs/HOW_TO_USE.md)** for complete usage guide, or **[QUICK_REFERENCE.md](docs/QUICK_REFERENCE.md)** for a command cheat sheet.
+
+```bash
+# Install skill (Claude Code)
+curl -fsSL https://raw.githubusercontent.com/demon-group/skill/main/install.sh | bash
+
+# Get free 12-hour license
+demon-group license free
+
+# Or activate paid license
+demon-group license activate dg_xxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 ## Security
